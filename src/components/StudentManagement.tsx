@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ChevronDown } from 'lucide-react';
+import { ChevronDown, UserPlus, UsersRound } from 'lucide-react';
 import { Student, StudentImportPreview } from '../types';
 import { addStudent, deleteStudent, importStudentList, loadSectionStudents, permanentlyDeleteArchivedStudent, permanentlyDeleteArchivedStudents, previewStudentImport, restoreStudent, updateStudent } from '../services/studentService';
 
@@ -328,21 +328,29 @@ const StudentManagementContent: React.FC<StudentManagementProps> = ({
   };
 
   return (
-    <section className="bg-white rounded-lg border border-slate-200 p-4 shadow-2xs">
+    <section className="dashboard-section-card bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
       <button
         type="button"
         onClick={() => setRosterExpanded((expanded) => !expanded)}
         aria-expanded={rosterExpanded}
-        className="flex w-full items-center justify-between border-b border-slate-100 pb-2 text-left"
+        className="dashboard-accordion-trigger flex w-full items-center justify-between border-b border-slate-100 pb-3 text-left"
       >
-        <div>
-          <h2 className="text-sm font-semibold text-slate-800 uppercase tracking-wider">Student Name List</h2>
-          <p className="text-xs text-slate-500 mt-0.5">{sectionName ? `Section ${sectionName}` : 'Students in this section'}</p>
-        </div>
-        <div className="flex items-center gap-3">
-          <span className="text-xs font-semibold text-blue-700">{students.length} students</span>
+        <span className="dashboard-section-heading">
+          <span className="dashboard-section-number">02</span>
+          <span className="dashboard-section-icon">
+            <UsersRound aria-hidden="true" size={20} />
+          </span>
+          <span className="dashboard-section-heading-copy">
+            <span className="dashboard-section-title">STUDENT NAME LIST</span>
+            <span className="dashboard-section-description">
+              {sectionName ? `Manage student records for Section ${sectionName}.` : 'Manage student records for this section.'}
+            </span>
+          </span>
+        </span>
+        <span className="flex shrink-0 items-center gap-3">
+          <span className="dashboard-section-count">{students.length} students</span>
           <ChevronDown aria-hidden="true" className={`h-4 w-4 text-slate-500 transition-transform ${rosterExpanded ? 'rotate-180' : ''}`} />
-        </div>
+        </span>
       </button>
 
       {rosterExpanded && (
@@ -523,8 +531,9 @@ const StudentManagementContent: React.FC<StudentManagementProps> = ({
         <button
           type="submit"
           disabled={saving || !sectionId}
-          className="bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold px-3 py-2 rounded-md disabled:opacity-50"
+          className="dashboard-primary-action disabled:opacity-50"
         >
+          <UserPlus aria-hidden="true" size={16} />
           {saving ? 'Adding...' : 'Add Student'}
         </button>
       </form>

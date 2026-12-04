@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { GraduationCap } from 'lucide-react';
 import { Batch, Department, Year, Semester, Section } from '../types';
 import type { DeletionStatus, SectionDeletionStatus } from '../services/academicService';
 
@@ -323,11 +324,16 @@ export const ClassSelector: React.FC<ClassSelectorProps> = ({
   };
 
   return (
-    <div className="bg-white rounded-lg border border-slate-200 p-4 shadow-2xs">
-      <div className="flex items-center justify-between mb-3 border-b border-slate-100 pb-2">
-        <h2 className="text-sm font-semibold text-slate-800 uppercase tracking-wider">
-          CLASS &amp; STUDENTS
-        </h2>
+    <section className="dashboard-section-card bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+      <div className="dashboard-section-header">
+        <span className="dashboard-section-number">01</span>
+        <span className="dashboard-section-icon">
+          <GraduationCap aria-hidden="true" size={21} />
+        </span>
+        <div className="dashboard-section-heading-copy">
+          <h2 className="dashboard-section-title">CLASS &amp; STUDENTS</h2>
+          <p className="dashboard-section-description">Choose the academic context for attainment records.</p>
+        </div>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-3">
@@ -645,6 +651,6 @@ export const ClassSelector: React.FC<ClassSelectorProps> = ({
         </div>
       )}
 
-    </div>
+    </section>
   );
 };

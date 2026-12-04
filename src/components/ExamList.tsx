@@ -1,5 +1,5 @@
 import React from 'react';
-import { ChevronDown } from 'lucide-react';
+import { BookOpenCheck, ChevronDown, Plus } from 'lucide-react';
 import { ExamDetail, ExamType, Subject } from '../types';
 import { loadSubjects } from '../services/subjectService';
 import { formatExamDate } from '../services/examService';
@@ -157,11 +157,15 @@ export const ExamList: React.FC<ExamListProps> = ({
   };
 
   return (
-    <section id="exam-section" className="bg-white rounded-lg border border-slate-200 p-4 shadow-2xs">
-      <div className="flex items-center justify-between mb-4 border-b border-slate-100 pb-2">
-        <div>
-          <h2 className="text-sm font-semibold text-slate-800 uppercase tracking-wider">SUBJECTS &amp; EXAMS</h2>
-          <p className="text-xs text-slate-500 mt-0.5">Available exam records for the selected class and section</p>
+    <section id="exam-section" className="dashboard-section-card bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+      <div className="dashboard-section-header">
+        <span className="dashboard-section-number">03</span>
+        <span className="dashboard-section-icon">
+          <BookOpenCheck aria-hidden="true" size={20} />
+        </span>
+        <div className="dashboard-section-heading-copy">
+          <h2 className="dashboard-section-title">SUBJECTS &amp; EXAMS</h2>
+          <p className="dashboard-section-description">Manage subjects and exam records for this class.</p>
         </div>
       </div>
 
@@ -180,15 +184,16 @@ export const ExamList: React.FC<ExamListProps> = ({
         <button
           type="submit"
           disabled={subjectBusy || !newSubjectName.trim()}
-          className="rounded-md bg-blue-600 px-3 py-2 text-xs font-semibold text-white hover:bg-blue-700 disabled:opacity-50"
+          className="dashboard-primary-action disabled:opacity-50"
         >
+          <Plus aria-hidden="true" size={16} />
           Add Subject
         </button>
         {subjectMessage && <span role="status" className="text-xs text-slate-600">{subjectMessage}</span>}
       </form>
 
       <div className="overflow-x-auto">
-        <table className="w-full text-left text-xs text-slate-700 border border-slate-200 rounded">
+        <table className="exam-list-table w-full text-left text-xs text-slate-700 border border-slate-200 rounded">
           <thead className="bg-slate-100 text-slate-800 font-semibold uppercase text-[11px] border-b border-slate-200">
             <tr>
               <th className="py-2.5 px-3">Subject</th>
@@ -227,21 +232,21 @@ export const ExamList: React.FC<ExamListProps> = ({
                                 <button
                                   type="button"
                                   onClick={() => onOpenExam(exam.id, subject.id)}
-                                  className="bg-slate-800 hover:bg-slate-900 text-white text-[11px] font-semibold px-2.5 py-1.5 rounded-md"
+                                  className="dashboard-table-action dashboard-table-action-primary bg-slate-800 hover:bg-slate-900 text-white text-[11px] font-semibold px-2.5 py-1.5 rounded-md"
                                 >
                                   Open Exam
                                 </button>
                                 <button
                                   type="button"
                                   onClick={() => onEditExam(exam.id, subject.id)}
-                                  className="bg-white border border-slate-300 text-slate-700 text-[11px] px-2 py-1.5 rounded-md"
+                                  className="dashboard-table-action dashboard-table-action-secondary bg-white border border-slate-300 text-slate-700 text-[11px] px-2 py-1.5 rounded-md"
                                 >
                                   Edit
                                 </button>
                                 <button
                                   type="button"
                                   onClick={() => onDeleteExam(exam)}
-                                  className="bg-white border border-red-300 text-red-700 hover:border-red-500 text-[11px] px-2 py-1.5 rounded-md"
+                                  className="dashboard-table-action dashboard-table-action-danger bg-white border border-red-300 text-red-700 hover:border-red-500 text-[11px] px-2 py-1.5 rounded-md"
                                 >
                                   Delete
                                 </button>
@@ -253,8 +258,9 @@ export const ExamList: React.FC<ExamListProps> = ({
                         <button
                           type="button"
                           onClick={() => onCreateNew(subject.id, slot.defaultExamName, slot.defaultExamType)}
-                          className="bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-semibold px-2.5 py-1.5 rounded-md"
+                          className="dashboard-table-action dashboard-table-action-primary bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-semibold px-2.5 py-1.5 rounded-md"
                         >
+                          <Plus aria-hidden="true" size={14} />
                           Create Exam
                         </button>
                       )}

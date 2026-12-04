@@ -750,7 +750,7 @@ export default function App() {
         onNavigateOBEAnalysis={() => setView('course-obe')}
       />
 
-      <main className="app-main flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 space-y-4">
+      <main className="app-main flex-1 p-3 sm:p-4 lg:p-6 space-y-4">
         {/* Flash Message Banner */}
         {flashMessage && (
           <div
@@ -777,6 +777,16 @@ export default function App() {
               ✕
             </button>
           </div>
+        )}
+
+        {view === 'list' && (
+          <section className="dashboard-hero" aria-labelledby="dashboard-title">
+            <div className="dashboard-hero-eyebrow">
+              <span>ASSESS • CALCULATE • IMPROVE</span>
+            </div>
+            <h1 id="dashboard-title">Student Attainment Dashboard</h1>
+            <p>Simplifying Outcome-Based Education calculations and academic assessment.</p>
+          </section>
         )}
 
         {/* Global Context Selection (Visible across list/create/edit views) */}

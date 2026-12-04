@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Save } from 'lucide-react';
 import { ExamDetail, ExamQuestionConfig, ExamType } from '../types';
 import { saveExam, ExamValidationError } from '../services/examService';
 import { apiUrl } from '../config';
@@ -318,7 +319,7 @@ export const ExamForm: React.FC<ExamFormProps> = ({
   };
 
   return (
-    <form onSubmit={handleSave} className="bg-white rounded-lg border border-slate-200 p-5 shadow-2xs space-y-5">
+    <form onSubmit={handleSave} className="dashboard-form-card bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-5">
       <div className="flex items-center justify-between border-b border-slate-200 pb-3">
         <div>
           <h2 className="text-sm font-bold text-slate-900 uppercase tracking-wide">
@@ -340,8 +341,9 @@ export const ExamForm: React.FC<ExamFormProps> = ({
           <button
             type="submit"
             disabled={savedMarksStatus !== 'none'}
-            className="cursor-pointer bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold px-4 py-1.5 rounded shadow-2xs transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+            className="dashboard-primary-action cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
           >
+            <Save aria-hidden="true" size={16} />
             Validate & Save Configuration
           </button>
         </div>
