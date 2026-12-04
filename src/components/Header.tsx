@@ -5,13 +5,11 @@ import attainXLogo from '../assets/logo.png';
 interface HeaderProps {
   onNavigateHome: () => void;
   onNavigateOBEAnalysis: () => void;
-  showCourseOBEButton: boolean;
 }
 
 export const Header: React.FC<HeaderProps> = ({
   onNavigateHome,
   onNavigateOBEAnalysis,
-  showCourseOBEButton,
 }) => {
   return (
     <>
@@ -21,7 +19,7 @@ export const Header: React.FC<HeaderProps> = ({
           <img
             src={instituteHeader}
             alt="Manakula Vinayagar Institute of Technology"
-            className="app-brand-logo block h-auto max-w-full object-contain"
+            className="app-brand-logo block max-w-full object-contain"
           />
         </div>
       </header>
@@ -37,19 +35,18 @@ export const Header: React.FC<HeaderProps> = ({
             <img
               src={attainXLogo}
               alt="AttainX"
-              className="block h-[22px] w-[77px] object-contain"
+              className="block h-auto w-[135px] object-contain sm:w-[170px]"
             />
           </button>
 
-          {showCourseOBEButton && (
-            <button
-              type="button"
-              onClick={onNavigateOBEAnalysis}
-              className="shrink-0 rounded-md border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700 hover:border-slate-400 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
-            >
-              CO PO Attainment
-            </button>
-          )}
+          <button
+            type="button"
+            onClick={onNavigateOBEAnalysis}
+            style={{ fontWeight: 600 }}
+            className="shrink-0 rounded-md border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700 hover:border-slate-400 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+          >
+            CO PO Attainment
+          </button>
         </div>
       </div>
     </>

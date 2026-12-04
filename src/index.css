@@ -43,8 +43,8 @@ textarea {
 }
 
 .app-brand-logo {
-	width: min(100%, 360px);
-	max-height: 132px;
+	width: auto;
+	height: 102px;
 	object-fit: contain;
 }
 
@@ -203,8 +203,7 @@ th {
 
 @media (max-width: 640px) {
 	.app-brand-logo {
-		width: min(100%, 320px);
-		max-height: 120px;
+		height: 90px;
 	}
 
 	.app-title-bar > div {

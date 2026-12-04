@@ -748,7 +748,6 @@ export default function App() {
       <Header
         onNavigateHome={handleReturnHome}
         onNavigateOBEAnalysis={() => setView('course-obe')}
-        showCourseOBEButton={view === 'list'}
       />
 
       <main className="app-main flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 space-y-4">
