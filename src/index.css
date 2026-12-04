@@ -153,6 +153,25 @@ textarea {
 	border-color: #e2e8f0;
 }
 
+.course-obe-table-scroll {
+	width: 100%;
+	max-width: 100%;
+	overscroll-behavior-x: contain;
+	-webkit-overflow-scrolling: touch;
+}
+
+.course-obe-table {
+	width: 100%;
+	table-layout: fixed;
+	border-collapse: collapse;
+}
+
+.course-obe-table :is(th, td) {
+	height: 2.5rem;
+	border: 1px solid var(--color-border);
+	padding: 0.5rem;
+}
+
 .student-roster-table {
 	min-width: 40rem;
 }
