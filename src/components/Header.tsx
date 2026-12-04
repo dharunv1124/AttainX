@@ -1,5 +1,6 @@
 import React from 'react';
 import instituteHeader from '../assets/institute-header.png.jpeg.png';
+import attainXLogo from '../assets/logo.png';
 
 interface HeaderProps {
   onNavigateHome: () => void;
@@ -33,7 +34,11 @@ export const Header: React.FC<HeaderProps> = ({
             onClick={onNavigateHome}
             className="app-title-button w-fit cursor-pointer rounded text-left transition-colors hover:text-blue-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
           >
-            Outcome Based Education
+            <img
+              src={attainXLogo}
+              alt="AttainX"
+              className="block h-[22px] w-[77px] object-contain"
+            />
           </button>
 
           {showCourseOBEButton && (
