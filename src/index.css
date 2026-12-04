@@ -215,6 +215,13 @@ textarea {
 	background: #f8fafc;
 }
 
+.marks-entry-scroll {
+	width: 100%;
+	max-width: 100%;
+	overscroll-behavior-x: contain;
+	-webkit-overflow-scrolling: touch;
+}
+
 .text-xs {
 	font-size: 0.875rem;
 	line-height: 1.35rem;
@@ -562,6 +569,31 @@ th {
 
 	.exam-list-table {
 		min-width: 42rem;
+	}
+
+	.marks-entry-table {
+		width: max-content;
+		min-width: max-content;
+	}
+
+	.marks-entry-table .marks-student-index,
+	.marks-entry-table .marks-student-register,
+	.marks-entry-table .marks-student-name {
+		position: static;
+		left: auto;
+	}
+
+	.marks-entry-table .marks-student-name {
+		width: 10rem;
+		min-width: 10rem;
+		max-width: 10rem;
+	}
+
+	.marks-entry-table tbody input {
+		width: 4.5rem;
+		min-width: 4.5rem;
+		min-height: 2.5rem;
+		font-size: 1rem;
 	}
 }
 

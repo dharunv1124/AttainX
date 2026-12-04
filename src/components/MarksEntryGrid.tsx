@@ -377,7 +377,7 @@ export const MarksEntryGrid: React.FC<MarksEntryGridProps> = ({ exam, rosterVers
 
       {/* Excel-Like Spreadsheet Grid */}
       <div className="bg-white border border-slate-200 rounded-lg shadow-2xs overflow-hidden">
-        <div className="overflow-x-auto max-h-[600px]">
+        <div className="marks-entry-scroll overflow-x-auto max-h-[600px]">
           <table className="marks-entry-table w-full text-left text-xs border-collapse font-sans">
             {/* Table Header */}
             <thead className="bg-slate-100 text-slate-800 sticky top-0 z-10 border-b border-slate-300 text-[11px] select-none">
